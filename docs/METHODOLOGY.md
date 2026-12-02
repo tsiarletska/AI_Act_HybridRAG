@@ -388,6 +388,7 @@ uv run --env-file .env python -m evals.calibrate_floor --embedder gemini2
 uv run --env-file .env python -m evals.sweep_bm25_weight
 uv run --env-file .env python -m evals.chunking_eval
 uv run --env-file .env python -m evals.multilingual_eval run          # E8 (translations are frozen)
+uv run --env-file .env python -m evals.topk_sweep                     # E9, top-k sweep (retrieval only)
 uv run --env-file .env uvicorn app.api:app --port 7860                # the app
 ```
 

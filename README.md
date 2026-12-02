@@ -60,6 +60,19 @@ uv run --env-file .env python -m evals.judge_e2e evals/results/<run>.csv --batch
 
 The full list of evaluation commands is in `docs/METHODOLOGY.md` §13. Results are written to `evals/results/`.
 
+### Latest experiment: E9, top-k sweep (2026-12-02)
+
+Can the answer context shrink from 8 chunks to fewer without losing the right provision? Retrieval only, no LLM calls: `uv run --env-file .env python -m evals.topk_sweep`. Recall on 398 end-to-end dev questions (production search):
+
+| top-k | Words in context | Recall | Loss vs top-8 |
+|---|---|---|---|
+| 2 | ~290 | 0.824 | −12.3 pp |
+| 4 | ~535 | 0.902 | −4.5 pp |
+| 6 | ~790 | 0.922 | −2.5 pp |
+| 8 (current) | ~1,000 | 0.947 | – |
+
+Top-6 loses little and top-4 is at the edge of the 5 pp tie rule while halving the context. Nothing changes in the app until an end-to-end run confirms it. Full write-up: `docs/EVALUATION_LOG.md`, E9.
+
 ## Configuration
 
 All settings are environment variables with defaults in `app/config.py`. The ones you are most likely to change:
